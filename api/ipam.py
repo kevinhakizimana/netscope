@@ -26,8 +26,10 @@ def subnet_details(cidr: str) -> dict:
         "broadcastAddress": str(net.broadcast_address) if net.version == 4 else None,
         "prefixLength": net.prefixlen,
         "netmask": str(net.netmask),
+        "wildcardMask": str(ipaddress.ip_address((1 << net.max_prefixlen) - 1 - int(net.netmask))) if net.version == 4 else None,
         "hostCount": hosts,
         "usableHosts": usable,
         "firstUsable": first,
         "lastUsable": last,
+        "addressRange": f"{first} – {last}",
     }

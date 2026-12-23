@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     jwt_secret: str = ""
     jwt_ttl_minutes: int = 15
     cors_origin: str = "http://localhost:5173"
+    auto_create_schema: bool = True
 
 
 settings = Settings()
